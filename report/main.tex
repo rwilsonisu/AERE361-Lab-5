@@ -1,0 +1,73 @@
+\documentclass{article}
+
+\usepackage{amsmath}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+
+\title{Lab 5 Report}
+\date{Due: 03/03/2026 @ 11:00 AM}
+\author{Ryan Wilson}
+\begin{document}
+\maketitle
+\newpage
+
+\section{Algorithm \& Design}
+The goal of this program is to evaluate the function using the Maclaurin series expansion:\\
+\\
+\[
+e^x = \sum_{n=0}^{\infty} \frac{x^n}{n!}
+\]
+\\
+The program asks the user for:
+\begin{itemize}
+\item A value ``x'' to evaluate
+\item A relative error
+\end{itemize}
+
+The algorithm evaluates the series term by term and stops when the magnitude of the newest term
+that just got added is smaller than the error that the user input. This makes sure that, when the function
+converges, it's to the right accuracy and doesn't do any unnecessary calculations. Instead of recomputing factorials and powers separately every single iteration, the function generates each new term from the previous one using:\\
+\[
+\text{term}_n = \text{term}_{n-1} \cdot \frac{x}{n}
+\]
+\\
+This makes the algorithm a lot faster and gets rid of calculating repetetively.\\
+
+\begin{algorithm}
+\caption{Maclaurin Series for exp(x)}
+\begin{algorithmic}
+\Statex \Comment{Required variables:}
+\State $x$ = real number input
+\State $tol$ = user-specified relative error
+\State sum = 1.0
+\State term = 1.0
+\State n = 1
+
+\While{ |term| > tol }
+    \State term = term * x / n
+    \State sum = sum + term
+    \State n = n + 1
+\EndWhile
+
+\State Return sum
+\end{algorithmic}
+\end{algorithm}
+\newpage
+
+\section{Labeled Loops}
+The algorithm has just one main loop.\\\\
+\textbf{Purpose:}\\
+The purpose of the loop is to generate successive terms of the Maclaurin series until the convergence of the user input is met.\\\\
+\textbf{What each iteration does:}
+\begin{itemize}
+\item The variable \texttt{term} decreases
+\item The variable \texttt{sum} approaches the true result of $e^{x}$
+\item The variable \texttt{n} increases by one
+\end{itemize}
+
+The variables \texttt{x} and \texttt{tol} remain constant throughout the loop. The loop terminates when the newest term added is smaller than the user inputted tolerance.
+
+\section{Complexity}
+The loop does \texttt{k} iterations before terminating. If each operation has a fixed time cost \texttt{d}, then the total runtime is proportional to \texttt{k} times \texttt{d} times a constant \texttt{c}. This means that the time complexity for the algorithm is $\mathcal{O}(k)$. The iteration amount \texttt{k} depends on the size of the required tolerance \texttt{x}. Even if the program terminates early from an error, the time complexity is still $\mathcal{O}(k)$ since the cost \texttt{d} is still proportional to \texttt{k} times \texttt{d} times a constant \texttt{c}.
+
+\end{document}
